@@ -1,0 +1,18 @@
+# Build outputs
+/screencrag
+/ScreenCrag.exe
+/windows/ScreenCrag.exe
+*.o
+*.obj
+*.pdb
+*.exe
+
+# Local runtime config
+settings.ini
+
+# Editor / local agent directories
+.agent/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

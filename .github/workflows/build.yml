@@ -1,0 +1,63 @@
+name: Cross-Platform Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential pkg-config zlib1g-dev \
+            libgtk-3-dev libgtk-layer-shell-dev libwayland-dev \
+            libx11-dev libxrandr-dev libayatana-appindicator3-dev
+      - name: Build Linux binary
+        run: make
+      - name: Smoke test renderer (--preview)
+        run: |
+          ./screencrag --preview preview_linux.png Wrecked
+          test -s preview_linux.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screencrag-linux-x86_64
+          path: screencrag
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build macOS binary
+        run: make
+      - name: Smoke test renderer (--preview)
+        run: |
+          ./screencrag --preview preview_macos.png Wrecked
+          test -s preview_macos.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screencrag-macos
+          path: screencrag
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Windows binary
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File .\build.ps1
+      - name: Smoke test renderer (--preview)
+        shell: powershell
+        run: |
+          .\ScreenCrag.exe --preview preview_win.png Wrecked
+          if (-not (Test-Path preview_win.png)) { throw "Preview not generated" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screencrag-windows
+          path: ScreenCrag.exe
