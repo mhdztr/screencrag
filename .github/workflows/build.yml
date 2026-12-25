@@ -55,7 +55,7 @@ jobs:
       - name: Smoke test renderer (--preview)
         shell: powershell
         run: |
-          .\ScreenCrag.exe --preview preview_win.png Wrecked
+          Start-Process -Wait -NoNewWindow -FilePath .\ScreenCrag.exe -ArgumentList '--preview','preview_win.png','Wrecked'
           if (-not (Test-Path preview_win.png)) { throw "Preview not generated" }
       - uses: actions/upload-artifact@v4
         with:
