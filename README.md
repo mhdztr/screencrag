@@ -27,11 +27,11 @@ Real hardware failure is expensive, permanent, and requires actually dropping yo
 
 Proven, peer-reviewed use cases:
 
-- **"Hey can I borrow your laptop for 5 minutes?"** — *"Yeah man sure, just ignore the right half of the screen, the T-CON ribbon has been acting up since Tuesday."* Suddenly they have their own laptop again.
-- **Anti-shoulder-surfing, hardware edition** — Privacy screen filters cost $40. A violently dead 52% panel blackout with a green vertical fault line costs nothing and makes people look away out of secondhand grief.
-- **Strategic upgrade lobbying** — Leave it on `CrushedCorner` during a Zoom call or in front of whoever approves the hardware budget. Do not explain it. Just sigh softly and squint at the left half of your screen.
-- **Immersive broke-student / legacy-dev roleplay** — Finally experience the authentic 2016 hand-me-down laptop aesthetic on a pristine 144 Hz panel.
-- **Psychological warfare at coffee shops** — Calmly write code on the surviving 48% of your display while refusing to acknowledge the glowing green laser beam splitting your laptop in half.
+- **"Hey can I borrow your laptop for 5 minutes?":** *"Yeah man sure, just ignore the right half of the screen, the T-CON ribbon has been acting up since Tuesday."* Suddenly they have their own laptop again.
+- **Anti-shoulder-surfing, hardware edition:** Privacy screen filters cost $40. A violently dead 52% panel blackout with a green vertical fault line costs nothing and makes people look away out of secondhand grief.
+- **Strategic upgrade lobbying:** Leave it on `CrushedCorner` during a Zoom call or in front of whoever approves the hardware budget. Do not explain it. Just sigh softly and squint at the left half of your screen.
+- **Immersive broke-student / legacy-dev roleplay:** Finally experience the authentic 2016 hand-me-down laptop aesthetic on a pristine 144 Hz panel.
+- **Psychological warfare at coffee shops:** Calmly write code on the surviving 48% of your display while refusing to acknowledge the glowing green laser beam splitting your laptop in half.
 
 ---
 
@@ -52,17 +52,17 @@ All six presets are procedurally rendered pixel-for-pixel identically across **L
 
 ## Features
 
-- **100% Pixel-Identical Output Everywhere** — Linux and macOS share the C99 renderer core ([`core/damage_renderer.c`](core/damage_renderer.c)) implementing the exact same `.NET System.Random` math and compositing pipeline as the Windows C# build ([`windows/src/Program.cs`](windows/src/Program.cs)).
-- **Internal Laptop Panel Only** — Automatically finds the built-in display and refuses to touch external monitors:
+- **100% Pixel-Identical Output Everywhere:** Linux and macOS share the C99 renderer core ([`core/damage_renderer.c`](core/damage_renderer.c)) implementing the exact same `.NET System.Random` math and compositing pipeline as the Windows C# build ([`windows/src/Program.cs`](windows/src/Program.cs)).
+- **Internal Laptop Panel Only:** Automatically finds the built-in display and refuses to touch external monitors:
   - **Linux**: Wayland `wl_output` v4 / DRM sysfs (`eDP*`, `LVDS*`, `DSI*`) + X11 `XRRGetOutputInfo`. (Desktop user who feels left out? Pass `--monitor <name|0|primary>`.)
   - **Windows**: `QueryDisplayConfig` internal panel technology (`INTERNAL`, `DISPLAYPORT_EMBEDDED`, `LVDS`).
   - **macOS**: `CGDisplayIsBuiltin` with full Retina physical-pixel scaling so 1px fault lines stay razor sharp.
-- **True Click-Through Overlay** — Never steals focus, never blocks clicks, sits cleanly above apps and panels:
+- **True Click-Through Overlay:** Never steals focus, never blocks clicks, sits cleanly above apps and panels:
   - **Linux Wayland**: Native `wlr-layer-shell` (`GTK_LAYER_SHELL_LAYER_OVERLAY`, Hyprland / Sway / River / Niri / KDE Plasma / Wayfire) with empty input region.
   - **Linux X11**: ARGB override-redirect window with `XFixes` click-through input shape.
   - **Windows**: `WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_NOACTIVATE` + `UpdateLayeredWindowIndirect`, plus **Cursor Under Broken Screen** via `MagShowSystemCursor` (cursor passes behind green lines and disappears behind opaque dead zones).
   - **macOS**: Borderless transparent `NSWindow` at `NSScreenSaverWindowLevel` with `ignoresMouseEvents = YES` across all Spaces and fullscreen apps.
-- **Subtle Hardware Flicker** — Pre-rendered glitch variants pulse intermittently every 2.8–9.5 seconds with ~0% idle CPU.
+- **Subtle Hardware Flicker:** Pre-rendered glitch variants pulse intermittently every 2.8 to 9.5 seconds with ~0% idle CPU.
 - **System Tray / Menu Bar + Persistent `settings.ini` + Autostart**.
 
 ---
@@ -99,6 +99,7 @@ Run it:
 screencrag                     # start overlay (or toggle ON/OFF if already running)
 screencrag --mode Wrecked      # switch preset live
 screencrag --next-mode         # cycle through all 6 presets
+screencrag --flicker toggle    # toggle intermittent hardware flicker
 screencrag --toggle            # panic-hide / unhide
 screencrag --status            # inspect state, mode, target display, and backend
 screencrag --stop              # cleanly exit background daemon
@@ -131,7 +132,7 @@ bindsym Control+Mod1+Shift+q exec screencrag --stop
 
 ### Windows
 
-Zero third-party dependencies — compiles directly with Windows' built-in `.NET Framework 4.x` `csc.exe`:
+Zero third-party dependencies. Compiles directly with Windows' built-in `.NET Framework 4.x` `csc.exe`:
 
 ```powershell
 git clone https://github.com/mhdztr/screencrag.git
@@ -146,7 +147,7 @@ Helper batch scripts live in [`windows/`](windows/): `toggle.bat`, `stop.bat`, a
 
 ### macOS
 
-Zero third-party dependencies — requires only Xcode Command Line Tools (`xcode-select --install`):
+Zero third-party dependencies. Requires only Xcode Command Line Tools (`xcode-select --install`):
 
 ```bash
 git clone https://github.com/mhdztr/screencrag.git
@@ -200,4 +201,4 @@ screencrag/
 
 No displays were harmed in the making of this repository. Please do not use ScreenCrag to file fraudulent warranty claims, traumatize IT support for more than 45 seconds, or convince your mom you need an RTX 5090 laptop for "Google Docs."
 
-MIT Licensed — see [LICENSE](LICENSE).
+MIT Licensed. See [LICENSE](LICENSE).
